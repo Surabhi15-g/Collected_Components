@@ -1,0 +1,32 @@
+from collections import defaultdict
+
+class Graph:
+    def __init__(self):
+        self.graph = defaultdict(list)
+
+    def add_edge(self, u, v):
+        self.graph[u].append(v)
+        self.graph[v].append(u)  # undirected
+
+    def dfs(self, node, visited):
+        visited.add(node)
+        for neighbor in self.graph[node]:
+            if neighbor not in visited:
+                self.dfs(neighbor, visited)
+
+    def connected_components(self):
+        visited = set()
+        count = 0
+        for node in list(self.graph):
+            if node not in visited:
+                self.dfs(node, visited)
+                count += 1
+        return count
+
+# Example
+g = Graph()
+g.add_edge("A", "B")
+g.add_edge("B", "C")
+g.add_edge("D", "E")
+
+print("Number of connected components:", g.connected_components())
